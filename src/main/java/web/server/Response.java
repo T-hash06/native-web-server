@@ -6,13 +6,13 @@ public class Response {
     private int statusCode;
     private String statusMessage;
     private HashMap<String, String> headers;
-    private String body;
+    private byte[] body;
 
     public Response() {
         this.statusCode = 200;
         this.statusMessage = "OK";
         this.headers = new HashMap<>();
-        this.body = "";
+        this.body = new byte[0];
     }
 
     public int getStatusCode() {
@@ -27,7 +27,7 @@ public class Response {
         return headers;
     }
 
-    public String getBody() {
+    public byte[] getBody() {
         return body;
     }
 
@@ -43,7 +43,19 @@ public class Response {
         this.headers = headers;
     }
 
+    public void setHeader(String name, String value) {
+        headers.put(name, value);
+    }
+
+    public void removeHeader(String name) {
+        headers.remove(name);
+    }
+
     public void setBody(String body) {
-        this.body = body;
+        this.body = body.getBytes() == null ? new byte[0] : body.getBytes();
+    }
+
+    public void setBody(byte[] body) {
+        this.body = body == null ? new byte[0] : body;
     }
 }

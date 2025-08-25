@@ -79,7 +79,7 @@ public class WebServer {
         for (HashMap.Entry<String, String> header : response.getHeaders().entrySet()) {
             output.write((header.getKey() + ": " + header.getValue() + "\r\n").getBytes());
         }
-        output.write(("\r\n" + response.getBody()).getBytes());
+        output.write(("\r\n" + new String(response.getBody())).getBytes());
     }
 
     public void start() {

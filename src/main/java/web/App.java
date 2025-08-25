@@ -20,6 +20,10 @@ public class App {
             response.setBody("POST pong");
         });
 
+        server.patch("/ping", (request, response) -> {
+            response.setBody("PATCH pong".getBytes());
+        });
+
         server.start();
     }
 }
