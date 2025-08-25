@@ -1,6 +1,6 @@
 package web;
 
-import web.server.Server;
+import web.server.WebServer;
 
 /**
  * Hello world!
@@ -8,10 +8,16 @@ import web.server.Server;
 public class App {
     public static void main(String[] args) {
 
-        Server server = new Server(8080, "src/main/resources/static");
+        // Professor Benavides, you can also construct the server by calling
+        // new Server().port(port).staticPath(staticPath)
+        WebServer server = new WebServer(8080, "src/main/resources/static");
 
         server.get("/ping", (request, response) -> {
-            response.setBody("pong");
+            response.setBody("GET pong");
+        });
+
+        server.post("/ping", (request, response) -> {
+            response.setBody("POST pong");
         });
 
         server.start();

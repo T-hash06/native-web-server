@@ -9,15 +9,31 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.HashMap;
 
-public class Server {
-    private final int PORT;
-    private final String STATIC_PATH;
-    private final HashMap<String, HashMap<HttpMethod, Handler>> routes;
+public class WebServer {
+    private int PORT;
+    private String STATIC_PATH;
+    private HashMap<String, HashMap<HttpMethod, Handler>> routes;
 
-    public Server(int port, String staticPath) {
+    public WebServer() {
+        this.PORT = 8000;
+        this.STATIC_PATH = "src/main/resources/static";
+        this.routes = new HashMap<>();
+    }
+
+    public WebServer(int port, String staticPath) {
         this.PORT = port;
         this.STATIC_PATH = staticPath;
         this.routes = new HashMap<>();
+    }
+
+    public WebServer port(int port) {
+        this.PORT = port;
+        return this;
+    }
+
+    public WebServer staticPath(String staticPath) {
+        this.STATIC_PATH = staticPath;
+        return this;
     }
 
     private void addHandler(String path, HttpMethod method, Handler handler) {
