@@ -10,6 +10,10 @@ public class App {
 
         Server server = new Server(8080, "src/main/resources/static");
 
+        server.get("/ping", (request, response) -> {
+            response.setBody("pong");
+        });
+
         server.start();
     }
 }

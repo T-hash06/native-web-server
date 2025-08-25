@@ -9,14 +9,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class Request {
 
-    private final String method;
+    private final HttpMethod method;
     private final String path;
     private final String version;
     private final HashMap<String, String> queryParams;
     private final HashMap<String, String> headers;
     private final HashMap<String, ?> body;
 
-    public Request(String method, String path, String version, HashMap<String, String> queryParams,
+    public Request(HttpMethod method, String path, String version, HashMap<String, String> queryParams,
             HashMap<String, String> headers, HashMap<String, ?> body) {
         this.method = method;
         this.path = path;
@@ -26,7 +26,7 @@ public class Request {
         this.body = body;
     }
 
-    public String getMethod() {
+    public HttpMethod getMethod() {
         return method;
     }
 
@@ -136,7 +136,7 @@ public class Request {
         }
 
         return new Request(
-                requestLine.get("method"),
+                HttpMethod.valueOf(requestLine.get("method").toUpperCase()),
                 requestLine.get("path"),
                 requestLine.get("version"),
                 queryParams,
